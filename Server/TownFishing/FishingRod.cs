@@ -80,7 +80,6 @@ namespace TownFishing
         private double baitPower;
         private readonly FishingHookBait hookBait = new FishingHookBait();
         private float nextBaitSnapshot;
-        private int rodTier;
 
 		private bool waterBelowCastEnd;
         private int species = -1;
@@ -296,7 +295,7 @@ namespace TownFishing
                         double power = baitPower;
                         baitPower = 0;
                         hookBait.Eat();
-                        reward = castConfig.ChooseReward(lootRegion, landingSpot, nightAtLanding, power + rodTier * .18, landedAt);
+                        reward = castConfig.ChooseReward(lootRegion, landingSpot, nightAtLanding, power + FishingTackle.Power, landedAt);
                         species = -1;
                         if (reward.Category == FishingLootCategory.Fish)
                             for (int i = 0; i < FishingConfig.Species.Length; i++)
@@ -351,7 +350,6 @@ namespace TownFishing
 				session.BeginCast(nextId, FishingConfig.Roll());
                 // Bait on the hook goes out with the cast; otherwise fall back to bait held in the free hand.
                 bait = hookBait.TakeForCast() != 0 ? default(FishingBait) : FishingBait.FromOtherHand(hand, castConfig.useHeldBait);
-                rodTier = FishingTackle.Tier(Entity.Prefab.name);
 				holder = sender;
 				Vector3 point = (castOrigin = (floatPosition = tip));
 				float magnitude = input.magnitude;
@@ -493,7 +491,7 @@ namespace TownFishing
                     baitPower = bait.TrySpend(hand);
                     if (baitPower <= 0) lure = guard = 0;
                 }
-                session.ConfigureTackle(lure + (rodTier == 1 ? .10 : .04 * rodTier), guard + rodTier * .08);
+                session.ConfigureTackle(lure + FishingTackle.DelayReduction, guard + FishingTackle.LineProtection);
 			}
 			else if (Blocked(vector, vector2, hand))
 			{

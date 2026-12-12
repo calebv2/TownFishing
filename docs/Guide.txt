@@ -156,17 +156,12 @@ wait and eases line tension.
 Set useHeldBait to false to disable the free-hand bait. Bait on the hook
 always works.
 
-Spawn ATT_FishingRod_Trail or ATT_FishingRod_Deepwater to try the upgrades.
-Learn ATT_FishingRecipe_Rod_Trail or ATT_FishingRecipe_Rod_Deepwater in
-the crafting book. Both use one stick, one rope clump and one metal buckle. The Trail Rod
-also uses a woodcut wedge. The Deepwater Rod uses a
-medium square metal plate. Both raise fishing
-power and ease tension. Trail has the larger wait reduction and
-Deepwater gives stronger tension protection and rare-catch weighting.
-
-River has a teal foregrip and plain trim. Trail has green grips and one copper band.
-Deepwater has blue grips and two silver bands. The recipe icons use matching ink
-and one or two marks for the upgrades.
+One rod works in every water region. The standard recipe keeps its original
+ingredients and page ID. Previously saved Trail and Deepwater rods use
+the same model, faster bite timing, line protection and catch weighting.
+Old loose pages point to the standard recipe. If the book only had an old
+upgrade unlocked, learn ATT_FishingRecipe_Rod. Finish any in-progress
+upgrade crafts before updating the server.
 
 Fishing records
 The server records catches, personal-best sizes and regions in

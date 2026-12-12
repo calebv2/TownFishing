@@ -2,7 +2,7 @@
 
 A multiplayer fishing mod for A Township Tale on PC VR. Cast with a wrist flick, watch the float dip, lift the rod to hook a fish and turn the crank to land it.
 
-## Install 0.5.0
+## Install 0.5.1
 
 Use MelonLoader 0.7.3 and SyncLib 1.1.1 on the server and on each PC client. Choose one [release download](https://github.com/calebv2/TownFishing/releases/latest).
 
@@ -12,13 +12,18 @@ Use MelonLoader 0.7.3 and SyncLib 1.1.1 on the server and on each PC client. Cho
 | Server | Copy the contents of Mods into your server Mods folder. |
 | Combined | Use Client/Mods on each PC and Server/Mods on the server. |
 
-Close the game or stop the server before replacing its DLL. Install only one copy of the appropriate DLL per side. Restart and look for Town Fishing 0.5.0 in the MelonLoader log.
+Close the game or stop the server before replacing its DLL. Install only one copy of the appropriate DLL per side. Restart and look for Town Fishing 0.5.1 in the MelonLoader log.
 
 Keep your existing UserData/TownFishing folder when upgrading. The server creates fishing.json on first launch. The [example configuration](fishing.example.json) is for reference. Set custom fishing spots to match your map.
 
+Finish any in-progress Trail or Deepwater crafts before upgrading. Existing rods and loose pages retain their IDs for compatibility. If you only learned an upgrade recipe, learn the standard rod page.
+
 ## On the water
 
-- Spawn `ATT_FishingRod` or learn `ATT_FishingRecipe_Rod` at the workbench. Trail and Deepwater rods are also craftable.
+![Fishing rod and reel](docs/rod.png)
+
+
+- Spawn `ATT_FishingRod` or learn `ATT_FishingRecipe_Rod` at the workbench. One rod covers every water type. Craft it with two sticks, one rope clump and one small metal buckle.
 - Hold Grip, squeeze Trigger and release Trigger during the forward swing. With Vive Wands, keep the trigger held and squeeze and release the side grip during the swing.
 - Bait is optional. Try a brown mushroom, cave mushroom or dragonfly on the hook.
 - Lift the tip when the float dives. Turn the crank counterclockwise as viewed from the knob. Ease off when the fish pulls and collect your catch from the rod tip.

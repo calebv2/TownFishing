@@ -11,8 +11,6 @@ namespace TownFishing
 {
 	internal sealed class FishingRegistry : IDisposable
 	{
-		internal const string RodName = "ATT_FishingRod";
-
 		private const uint CoinDonor = 61648u;
 
 		private const uint CuttableMushroom = 61666u;
@@ -99,7 +97,7 @@ namespace TownFishing
 				GameObject gameObject = new GameObject("Town Fishing prefab templates");
 				gameObject.SetActive(value: false);
 				UnityEngine.Object.DontDestroyOnLoad(gameObject);
-                NetworkPrefab networkPrefab2 = RegisterRod(networkPrefab, gameObject.transform, FishingTackle.RiverRod);
+                NetworkPrefab networkPrefab2 = RegisterRod(networkPrefab, gameObject.transform, FishingTackle.Rod);
 				if (networkPrefab2 == null)
 				{
 					UnityEngine.Object.Destroy(gameObject);
@@ -149,7 +147,7 @@ namespace TownFishing
 						Core.Log("FISHING_OPTIONAL_SPECIES_UNAVAILABLE " + FishingConfig.Species[num] + " is unavailable on this server.");
 					}
 				}
-				FishingRodRecipe.Register(owner, networkPrefab2);
+				var rodPage = FishingRodRecipe.Register(owner, networkPrefab2);
 				for (int num2 = 0; num2 < FishNames.Length; num2++)
 				{
 					RegisterSlice(networkPrefab, gameObject.transform, num2, Fish[num2], cooked: false);
@@ -158,10 +156,10 @@ namespace TownFishing
 				{
 					RegisterSlice(networkPrefab, gameObject.transform, num3, array[num3], cooked: true);
 				}
-                foreach (string rodName in new[] { FishingTackle.TrailRod, FishingTackle.DeepwaterRod })
+                foreach (string suffix in new[] { "_Trail", "_Deepwater" })
                 {
-                    var upgradedRod = RegisterRod(networkPrefab, gameObject.transform, rodName);
-                    if (upgradedRod != null) FishingRodRecipe.Register(owner, upgradedRod, FishingTackle.Tier(rodName));
+                    var legacy = RegisterRod(networkPrefab, gameObject.transform, FishingTackle.Rod + suffix);
+                    FishingTackle.Preserve(owner, gameObject.transform, legacy, networkPrefab2, rodPage, suffix);
                 }
 				FishingConfig.EnableLoot();
 			}

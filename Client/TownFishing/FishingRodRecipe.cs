@@ -132,7 +132,7 @@ namespace TownFishing
 
 		private static Glyph rodGlyph;
 
-        internal static void Register(MelonMod owner, NetworkPrefab result, int tier = 0)
+        internal static NetworkPrefab Register(MelonMod owner, NetworkPrefab result)
 		{
 			AssemblyMesh assemblyMesh = new AssemblyMesh();
 			assemblyMesh.Tube(Vector3.right, Vector3.up, new Vector3[2]
@@ -177,14 +177,14 @@ namespace TownFishing
 			WorkbenchStage[] stages = new WorkbenchStage[4]
 			{
 				Stage(61674u, 0, assemblyMesh.Create("Oak handle")),
-				Stage(tier == 2 ? 50988u : tier == 1 ? 47118u : Stick, 0, assemblyMesh2.Create("Rod shaft")),
+				Stage(Stick, 0, assemblyMesh2.Create("Rod shaft")),
 				Stage(43836u, 1, assemblyMesh3.Create("Grip and line")),
 				Stage(MetalBuckle, 2, assemblyMesh4.Create("Reel casing"))
 			};
 			RegisteredWorkbenchRecipe registeredWorkbenchRecipe = WorkbenchRecipeRegistry.Register(owner, new WorkbenchRecipeDefinition
 			{
-				Key = tier == 0 ? RecipeKey : RecipeKey + "/" + result.name,
-				PagePrefabName = tier == 0 ? PageName : PageName + (tier == 1 ? "_Trail" : "_Deepwater"),
+				Key = RecipeKey,
+				PagePrefabName = PageName,
 				Result = result,
 				ResultGlyph = rodGlyph ?? (rodGlyph = CreateGlyph()),
 				Stages = stages,
@@ -195,11 +195,9 @@ namespace TownFishing
 					scale = Vector3.one
 				}
 			});
-            // Keep the registered recipe identity and use a separate icon for the finished item.
-            if (tier > 0)
-                FishingNative.Set(result.GetComponent<Pickup>().Item, "glyph", CreateGlyph(tier));
             Core.Log("FISHING_CRAFTING_READY " + registeredWorkbenchRecipe.Page.name + " #" + registeredWorkbenchRecipe.Page.Hash
                 + " native recipe #" + registeredWorkbenchRecipe.RecipeHash);
+            return registeredWorkbenchRecipe.Page;
 		}
 
 		private static WorkbenchStage Stage(uint ingredient, int level, Mesh mesh)
@@ -253,10 +251,10 @@ namespace TownFishing
 			return mesh;
 		}
 
-		private static Glyph CreateGlyph(int tier = 0)
+		private static Glyph CreateGlyph()
 		{
 			uint hash = 2166136261u;
-			string text = tier == 0 ? "TownFishing/FishingRod/Glyph/v1" : "TownFishing/FishingRod/Glyph/v1/" + tier;
+			string text = "TownFishing/FishingRod/Glyph/v1";
 			foreach (char c in text)
 			{
 				hash = (hash ^ c) * 16777619;
@@ -267,17 +265,17 @@ namespace TownFishing
 				throw new InvalidOperationException("Fishing rod glyph hash collision: " + hash);
 			}
 			Glyph glyph = ScriptableObject.CreateInstance<Glyph>();
-			glyph.name = tier == 0 ? "Fishing Rod" : tier == 1 ? "Trail Rod" : "Deepwater Rod";
+			glyph.name = "Fishing Rod";
 			FishingNative.Set(glyph, "hash", (int)hash);
-			FishingNative.Set(glyph, "sprite", CreateGlyphSprite(tier));
+			FishingNative.Set(glyph, "sprite", CreateGlyphSprite());
 			((Dictionary<uint, Glyph>)FishingNative.Field(typeof(HashedGeneralValue<Glyph>), "items").GetValue(null)).Add(hash, glyph);
 			FishingNative.Field(typeof(HashedGeneralValue<Glyph>), "itemsByName").SetValue(null, null);
 			return glyph;
 		}
 
-		private static Sprite CreateGlyphSprite(int tier)
+		private static Sprite CreateGlyphSprite()
 		{
-			Color32 color = tier == 2 ? new Color32(27, 54, 128, 255) : tier == 1 ? new Color32(42, 82, 29, 255) : new Color32(45, 28, 16, 255);
+			Color32 color = new Color32(45, 28, 16, 255);
 			Color32[] array = new Color32[9216];
 			Vector2[] array2 = new Vector2[4]
 			{
@@ -303,8 +301,6 @@ namespace TownFishing
 					Vector2 vector = new Vector2((float)j + 0.5f, (float)i + 0.5f);
 					float a = Mathf.Min(StrokeDistance(vector, array2) - 2.6f, StrokeDistance(vector, stroke) - 1.25f);
 					a = Mathf.Min(a, Mathf.Abs(Vector2.Distance(vector, b) - 5.1f) - 1.6f);
-                    for (int mark = 0; mark < tier; mark++)
-                        a = Mathf.Min(a, Vector2.Distance(vector, new Vector2(18 + 12 * mark, 75)) - 4f);
 					color.a = (byte)Mathf.RoundToInt(255f * Mathf.Clamp01(0.5f - a));
 					array[i * 96 + j] = color;
 				}
