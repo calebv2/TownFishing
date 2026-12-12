@@ -1,0 +1,211 @@
+Get a rod
+Spawn ATT_FishingRod to try it immediately. To craft one, spawn the page
+ATT_FishingRecipe_Rod, learn it in the crafting book, then use the recipe at
+the workbench. Fit two loose Sticks (#61674), then one Rope Clump (#43836),
+then one Small Metal Buckle (#62594, the native Hard Metal Small Bits).
+The recipe has no nails.
+
+Fish in VR
+1. Hold the rod with Grip in either hand. For two-handed support, grab the
+   shaft ahead of the reel with your other hand. Hold Trigger on the hand
+   that first grabbed the rod, swing toward the water, then release Trigger
+   while the rod is moving.
+   Keep holding Grip. The rod can be held at any wrist angle; a harder swing
+   sends the float farther in the direction of the cast. The line follows the
+   bobber until it lands and floats.
+2. Watch for two small taps on the float. When it dives and your rod hand
+   gives a strong buzz, lift the rod tip to set the hook. If you miss,
+   keep the line out for another bite.
+3. Release the supporting hand if using two hands. Bring your free hand
+   to the wooden crank knob and squeeze Grip. The hand attaches to the knob
+   with a short buzz. Hold Grip and turn counterclockwise as viewed from
+   the knob side. Fish make short runs that tug the float sideways and bend
+   the rod. Ease off the crank while the fish is pulling. Bring the rod
+   toward the float if the line turns orange or red. Reel again once the
+   run settles.
+4. Reel until the float reaches the bank or starts to lift, then pick up the
+   catch hanging below the rod tip. Take it with your free hand before casting again. You can catch five kinds of fish, junk or treasure.
+   Hold a raw fish close above a lit campfire. Once hot, it cooks in about
+   9 to 20 seconds and turns golden. Take it off the heat and hold it to
+   your mouth until the bites finish. Fish left on the fire can burn away.
+
+Vive Wands
+Hold the rod with the trigger as you would any ATT item. Keep that trigger
+held, squeeze the same wand's side grip, swing, and release the side grip
+to cast. Use the free wand's side grip at the crank to reel. The other
+wand's trigger can still grab the shaft for two-handed support.
+
+Food and bonuses
+Whole fish and slices weigh half as much as before.
+All five fish add native fullness and nourishment when the player has room
+to eat. River Perch is food only. Copperfin boosts attack damage, Moon Trout
+adds nourishment over time, and Swiftfin increases movement speed.
+The durations in seconds, for whole cooked, whole raw, cooked slice and
+raw sashimi respectively, are:
+  Copperfin    150 / 65 / 35 / 15
+  Moon Trout    75 / 35 / 20 / 12
+  Swiftfin     150 / 65 / 35 / 15
+On ATT's stock stat curves, a whole cooked Copperfin boosts the damage stat
+by about 50%, and a whole cooked Swiftfin boosts the speed stat by about 30%.
+A whole cooked Moon Trout adds .80 nourishment over 75 seconds.
+Matching fish stack in the same native storage slot by species and
+cooking stage. The storage dock and installed capacity mods set the limit.
+To release a catch, pick up the fish and throw it back into fishable water.
+It disappears once it reaches the water. Held fish and fish in storage
+are safe.
+
+Slicing fish
+Hold a whole fish in one hand and draw a knife edge across it with the
+other, or lay the fish on a table and slice it there. A clean cut yields
+eight thin, single-bite pieces. Raw fish yield sashimi, and cooked fish
+yield golden cooked slices. Each kind stacks by species in food storage.
+Each slice gives one-eighth of the food in the original fish. Raw fish give
+half the immediate food of cooked fish. Slices provide shorter, weaker
+bonuses than whole fish, and cooking improves every species' bonus.
+ATT displays fullness in steps, so a small portion can add less than one
+visible segment.
+
+Spawn names for testing
+ATT_Fish_RiverPerch_Sashimi
+ATT_Fish_Copperfin_Sashimi
+ATT_Fish_MoonTrout_Sashimi
+ATT_Fish_Swiftfin_Sashimi
+ATT_Fish_Cavefin_Sashimi
+ATT_Fish_RiverPerch_CookedSlice
+ATT_Fish_Copperfin_CookedSlice
+ATT_Fish_MoonTrout_CookedSlice
+ATT_Fish_Swiftfin_CookedSlice
+ATT_Fish_Cavefin_CookedSlice
+
+Server owner cleanup commands
+townfishing count    Count loose fish in loaded areas and queued areas.
+townfishing cleanup  Remove loose Town Fishing fish across loaded areas.
+The cleanup also queues each currently known unloaded area to be swept
+once when it next loads. The queue lasts for the current server session.
+Held, docked, parented, and personal-storage fish are skipped.
+
+You can also wind the line back before a fish is hooked. To recall an
+unhooked float quickly, grip the crank and hold it away from the rod briefly.
+Dropping or docking the rod cancels fishing.
+
+Set up the water
+The stock town river, the generated forest rivers and, with Forest Rewrite,
+the forest lake and the Redwoods Hollow fishing pond are detected
+automatically. For other ponds, lakes or custom island water, add a spot
+in the server's UserData/TownFishing/fishing.json.
+The mod creates that file on first launch. Each spot has a centre (x, y, z)
+in world coordinates and a horizontal radius in metres. Use the actual
+water surface for y and keep the circle inside the water. See the included
+fishing.example.json for the format; its coordinates are placeholders.
+
+Global fishWeights set the relative chances of RiverPerch, Copperfin,
+MoonTrout and Swiftfin after a fish catch is rolled. The default weights
+are 50, 34, 12 and 4. The original stock weights update automatically.
+Each spot can provide its own fishWeights. Add a Swiftfin entry to custom
+weights to catch it there. A zero in the global fishWeights removes that fish
+everywhere, even in regions and spots that list their own weights.
+
+Water and expanded loot
+The default category chances (fish / junk / treasure) are:
+  Town river       98 / 1.75 / 0.25
+  Forest river     75 / 10   / 15
+  LakeShallows     96 / 3.5  / 0.5
+  Lake             88 / 5    / 7
+  DeepLake         85 / 5    / 10
+  Cave             80 / 8    / 12
+
+Town and Forest use townLoot and forestLoot. The others take their category
+chances from regions. Add explicitly surveyed water to spots using x, y and
+z at the water surface, with a radius in metres. For nested zones on the
+same surface, the smallest overlapping circle wins. From a dock or bridge,
+the region is decided by the bobber's first water contact. Stock rivers
+still detect automatically. Install the update before adding lake or cave
+zones. A map's lake and cave coordinates are specific to that map.
+
+The default junk and treasure tables contain 126 distinct items, including
+all ten ingots, regular and large leather rolls, five tree seeds, ores,
+cloth, tools, crafting parts, feathers, chess pieces, cookware and rare
+Hebios salvage. See Loot-Tables.txt for item names, prefab IDs and weights.
+Known stock arrays expand automatically. Custom arrays keep their weights.
+Most regions also have a local treasure table. Within a treasure roll,
+a scheduled rare find takes priority, followed by possible salvage pouches,
+regional treasure and then the global treasure table. Salvage pouches are
+native ATT pouches with a bundle of one stackable item, such as ores, cloth,
+seeds or ingots. Disable bundles with useSalvagePouches. Leather colors use
+the existing weighted leatherColors setting.
+
+The rotatingRareFind object accepts prefabHash, chancePercent, regions,
+startsUtc and endsUtc. Dates are optional ISO 8601 values. A regions array
+of [] allows all regions, preserving prior behavior. chancePercent is a
+share of the eligible treasure rolls, and prefabHash 0 disables the find.
+Cavefin is a high-nourishment cave catch. Night doubles Moon Trout's weight in waters that already contain it. Set
+nightFishing to false to disable the night bonus.
+
+Bait and rods
+Bait is a whole brown mushroom, whole cave mushroom or dragonfly. With the
+rod in one hand, touch the bait to the short line under the rod tip and let
+go. It hangs on the hook with a small buzz. Cast as normal: the bait flies
+out with the float, so both hands stay free for the rod. A fish that bites
+and is hooked eats the bait. If you reel in without hooking a fish, the
+bait comes back to the hook. To take it off, grab it. Dropping or storing
+the rod lets it fall off.
+You can still hold bait in your free hand instead. Keep it in hand until
+the float lands; one bait is used up then. Bait on the hook is used first.
+Bait improves the odds of uncommon fish and supply pouches, reduces the
+wait and eases line tension.
+Set useHeldBait to false to disable the free-hand bait. Bait on the hook
+always works.
+
+Spawn ATT_FishingRod_Trail or ATT_FishingRod_Deepwater to try the upgrades.
+Learn ATT_FishingRecipe_Rod_Trail or ATT_FishingRecipe_Rod_Deepwater in
+the crafting book. Both use one stick, one rope clump and one metal buckle. The Trail Rod
+also uses a woodcut wedge. The Deepwater Rod uses a
+medium square metal plate. Both raise fishing
+power and ease tension. Trail has the larger wait reduction and
+Deepwater gives stronger tension protection and rare-catch weighting.
+
+River has a teal foregrip and plain trim. Trail has green grips and one copper band.
+Deepwater has blue grips and two silver bands. The recipe icons use matching ink
+and one or two marks for the upgrades.
+
+Fishing records
+The server records catches, personal-best sizes and regions in
+UserData/TownFishing/journal.json. A server owner can inspect a player's
+record with townfishing journal "<username>".
+
+The rules block controls bite delays, cast range and reel tension. The
+defaults allow a bite after 5 to 14 seconds and give 2.5 seconds to set the
+hook. Set RetryMissedBites to false to end the cast after a missed bite.
+The reel defaults to 2.35 metres per turn before catch and gear modifiers.
+Known stock settings upgrade automatically.
+Cast range is measured horizontally and defaults to 36 metres. An existing
+18 metre setting picks up the new default. From a bridge or cliff, the
+bobber can keep falling toward fishable water after reaching the limit.
+
+Save edits on the server. It checks about every three seconds and logs
+FISHING_CONFIG_READY when it accepts them. If the edit is invalid, it logs
+FISHING_CONFIG_REJECTED and keeps using the previous valid settings. Start a
+fresh cast to test changes.
+
+Rod handling and fish behavior
+The rod has six grip positions from the butt through the lower shaft,
+plus its dedicated crank grip. Gentle swings support short casts.
+A quarter-turn buzz helps you feel the reel turning under load.
+Perch give shorter tugs, Copperfin pull longer, Moon Trout change direction
+more often, and Swiftfin make faster runs. Ripples show water activity,
+and the hooked fish is visible near the surface as it approaches you.
+Fish can be small, normal or trophy size. Larger fish pull harder. The size
+is recorded in the fishing journal; the landed fish keeps its normal size.
+The catch hangs under the tip until picked up. This also holds treasure
+and item pouches. Dropping or storing the rod releases the pending catch.
+Take the catch before starting another cast. The world and inventory
+continue to use the existing catch prefab names.
+
+Rod and food changes
+Hold the rod in either hand and turn the crank with the other. The marked foregrip accepts a supporting hand. Grip the wooden knob to turn
+the crank and spool on their 72 mm radius. The line runs from the reel
+through the moving guides under the shaft. A wrist flick gives a short cast. Move the rod hand through a longer
+forward stroke for distance. The configured maximum also applies from high
+banks. Existing rods use the revised model. The learned recipe retains its
+original workbench layout and identity.
+

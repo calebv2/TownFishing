@@ -1,0 +1,180 @@
+Town Fishing default loot
+
+Junk
+61674  Stick  weight 20
+39484  Flint  weight 20
+20564  Stick Charred  weight 8
+61670  Stone  weight 12
+43836  Rope Clump  weight 12
+62594  Hard Metal Small Bits  weight 9
+63204  Soft Fabric Medium Strips  weight 9
+19658  Coal  weight 10
+57872  Grass Clump  weight 5
+29078  Onion Leaves  weight 5
+10440  Carrot Leaves  weight 5
+1266  Garlic Leaves  weight 5
+32068  Onion Roots  weight 5
+57564  Garlic Roots  weight 5
+902  Apple Core Ripe  weight 5
+2792  Coal Ash  weight 5
+55930  Sandstone Stone  weight 5
+58068  Woodcut Wedge Charred  weight 5
+232  Woodcut Wedge Ashen  weight 5
+47118  Woodcut Wedge  weight 5
+29772  Arrow Shaft Wooden  weight 4
+56460  Arrow  weight 4
+25908  Wooden Bowl  weight 4
+34570  Thin Cloth Medium Square  weight 4
+40010  Apple Full Ripe  weight 3
+58838  Carrot Full Ripe  weight 3
+54692  Potato Full Ripe  weight 3
+47730  Onion Full Ripe  weight 3
+53982  Eggplant Full Ripe  weight 3
+52126  Garlic Full Ripe  weight 3
+45012  Blueberry Full Ripe  weight 3
+61666  MushroomBrown Full Ripe  weight 3
+61658  MushroomRed Full Ripe  weight 3
+38966  MushroomGlowing Full Ripe  weight 3
+58270  MushroomCaveSmall Full Ripe  weight 3
+23514  Flower Blue  weight 2.25
+61634  Flower Red  weight 2.25
+24406  SpriggullDrumstick Bone  weight 2.25
+61488  Small Bone Spike  weight 2.25
+7918  Spriggull Feather Blue  weight 2
+25446  Spriggull Feather Green  weight 2
+36248  Spriggull Feather Purple  weight 2
+18734  Spriggull Feather Red  weight 2
+
+Treasure
+32850  Copper Ingot  weight 13.5
+23012  Iron Ingot  weight 9.9
+31034  Red Iron Ingot  weight 6.75
+23528  Silver Ingot  weight 4.05
+30092  Gold Ingot  weight 3.6
+13158  White Gold Ingot  weight 2.7
+16464  Orchi Ingot  weight 2.25
+60868  Carsi Ingot  weight 1.125
+24774  Mythril Ingot  weight 0.675
+32198  Evinon Steel Ingot  weight 0.45
+47760  Soft Fabric Medium Roll  weight 18.75
+23206  Soft Fabric Large Roll  weight 6.25
+17302  Oak Tree Seed  weight 6
+55274  Birch Tree Seed  weight 5
+35274  Ash Tree Seed  weight 4
+44172  Walnut Tree Seed  weight 3
+55054  Redwood Tree Seed  weight 2
+45608  Wooden Dice  weight 3
+7092  Crystal Shard Blue  weight 2.5
+8002  Crystal Gem Blue  weight 2
+61648  GoldCoin  weight 2  x5
+11702  Mythril Ore  weight 0.5
+2484  Copper Ore  weight 3
+61652  Iron Ore  weight 3
+61650  Gold Ore  weight 3
+9586  Silver Ore  weight 3
+59336  Geode Tier 1  weight 3
+50988  Hard Plate Metal Medium Square  weight 1.6
+1274  Craft Piece Side 1Way  weight 1.6
+24046  Craft Piece Side 2Way  weight 1.6
+32160  Craft Piece Side 4Way  weight 1.6
+38606  Craft Piece Side Flat 1Way  weight 1.6
+26748  Craft Piece SideFlat 2Way  weight 1.6
+41438  Handle Medium Standard  weight 1
+19316  Handle Medium Curved  weight 1
+42230  Handle Short  weight 1
+61098  Handle Large Branch  weight 1
+20640  Handle Spear  weight 1
+64172  Curled Wooden Handle  weight 1
+64410  Handle Bow  weight 1
+59588  Rod Slim 40cm  weight 1
+44204  Rod Medium  weight 1
+44066  Rod Long  weight 1
+51672  Guard  weight 0.8
+62140  Guard Fancy  weight 0.8
+21776  Guard Round Ends  weight 0.8
+43186  Guard Handle  weight 0.8
+15658  Pommel  weight 0.8
+57966  Pommel Circle  weight 0.8
+52360  Pommel Cone  weight 0.8
+42764  Pommel Diamond  weight 0.8
+29032  Gourd Canteen  weight 0.65
+44380  Chisel  weight 0.65
+41760  Lantern  weight 0.65
+15476  Hammer Head Small  weight 0.65
+35878  Pickaxe Head  weight 0.65
+34412  Axe Head  weight 0.65
+32874  Forage Side Pouch Attachment  weight 0.65
+7852  Standard Side Pouch Attachment  weight 0.65
+7102  Timber Side Pouch Attachment  weight 0.65
+61020  Ore Side Pouch Attachment  weight 0.65
+32526  Babu Leg Bone  weight 0.6
+59342  Gotera Seedling Orb  weight 0.6
+41402  Redwood Gotera Core  weight 0.6
+44360  Healing Pod  weight 0.6
+7014  Spriggull Egg  weight 0.6
+43552  Dragonfly Corpse  weight 0.6
+18456  Hebios Handle Kunai  weight 0.35
+5144  Hebios Guard  weight 0.35
+53200  Hebios Handle Katana  weight 0.35
+47662  Hebios Handle Wakizashi  weight 0.35
+24220  Hebios Handle Naginata  weight 0.35
+12388  Hebios Katana Blade Part 01  weight 0.35
+12386  Hebios Katana Blade Part 02  weight 0.35
+960  Ka Karimata Arrow  weight 0.35
+16142  Chess Black Rook  weight 0.65
+17084  Chess White Rook  weight 0.65
+17291  Chess Black Knight  weight 0.65
+17038  Chess White Knight  weight 0.65
+17282  Chess Black Pawn  weight 0.65
+17240  Chess White Pawn  weight 0.65
+16204  Chess Black Queen  weight 0.65
+16246  Chess White Queen  weight 0.65
+
+Salvage bundles
+43836  Rope Clump  weight 4  x4
+39484  Flint  weight 4  x4
+34570  Thin Cloth Medium Square  weight 4  x4
+29772  Arrow Shaft Wooden  weight 4  x4
+19658  Coal  weight 2.5  x3
+2484  Copper Ore  weight 2.5  x3
+61652  Iron Ore  weight 2.5  x3
+7918  Spriggull Feather Blue  weight 2.5  x3
+18734  Spriggull Feather Red  weight 2.5  x3
+17302  Oak Tree Seed  weight 1  x2
+55274  Birch Tree Seed  weight 1  x2
+35274  Ash Tree Seed  weight 1  x2
+44172  Walnut Tree Seed  weight 1  x2
+55054  Redwood Tree Seed  weight 1  x2
+32850  Copper Ingot  weight 2  x2
+23012  Iron Ingot  weight 2  x2
+7092  Crystal Shard Blue  weight 2  x2
+61648  GoldCoin  weight 1  x8
+
+Forest local treasure
+41402  Redwood Gotera Core  weight 3
+59342  Gotera Seedling Orb  weight 3
+18456  Hebios Handle Kunai  weight 3
+5144  Hebios Guard  weight 3
+44172  Walnut Tree Seed  weight 3
+55054  Redwood Tree Seed  weight 3
+
+Lake local treasure
+45608  Wooden Dice  weight 2
+29032  Gourd Canteen  weight 2
+34570  Thin Cloth Medium Square  weight 2
+55274  Birch Tree Seed  weight 2
+
+DeepLake local treasure
+8002  Crystal Gem Blue  weight 2
+9586  Silver Ore  weight 2
+61650  Gold Ore  weight 2
+45608  Wooden Dice  weight 2
+
+Cave local treasure
+7092  Crystal Shard Blue  weight 3
+8002  Crystal Gem Blue  weight 3
+59336  Geode Tier 1  weight 3
+2484  Copper Ore  weight 3
+61652  Iron Ore  weight 3
+9586  Silver Ore  weight 3
+11702  Mythril Ore  weight 0.4

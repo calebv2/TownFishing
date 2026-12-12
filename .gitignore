@@ -1,0 +1,10 @@
+bin/
+obj/
+References/
+.vs/
+*.user
+*.rsp
+*.dll
+*.exe
+*.log
+*.zip

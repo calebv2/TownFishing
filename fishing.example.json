@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "useGeneratedRivers": true,
+  "rules": {
+    "MaximumCastDistance": 36,
+    "MinimumBiteDelay": 5,
+    "MaximumBiteDelay": 14,
+    "BiteWindow": 2.5,
+    "RetryMissedBites": true,
+    "MetresPerRevolution": 2.35,
+    "MinimumCastDistance": 1.25,
+    "LandingDistance": 0.7
+  },
+  "fishWeights": {
+    "RiverPerch": 50,
+    "Copperfin": 34,
+    "MoonTrout": 12,
+    "Swiftfin": 4
+  },
+  "townLoot": {
+    "fish": 98,
+    "junk": 1.75,
+    "treasure": 0.25
+  },
+  "forestLoot": {
+    "fish": 75,
+    "junk": 10,
+    "treasure": 15
+  },
+  "junkLoot": [
+    {
+      "prefabHash": 61674,
+      "weight": 20
+    },
+    {
+      "prefabHash": 39484,
+      "weight": 20
+    },
+    {
+      "prefabHash": 20564,
+      "weight": 8
+    },
+    {
+      "prefabHash": 61670,
+      "weight": 12
+    },
+    {
+      "prefabHash": 43836,
+      "weight": 12
+    },
+    {
+      "prefabHash": 62594,
+      "weight": 9
+    },
+    {
+      "prefabHash": 63204,
+      "weight": 9
+    },
+    {
+      "prefabHash": 19658,
+      "weight": 10
+    },
+    {
+      "prefabHash": 57872,
+      "weight": 5
+    },
+    {
+      "prefabHash": 29078,
+      "weight": 5
+    },
+    {
+      "prefabHash": 10440,
+      "weight": 5
+    },
+    {
+      "prefabHash": 1266,
+      "weight": 5
+    },
+    {
+      "prefabHash": 32068,
+      "weight": 5
+    },
+    {
+      "prefabHash": 57564,
+      "weight": 5
+    },
+    {
+      "prefabHash": 902,
+      "weight": 5
+    },
+    {
+      "prefabHash": 2792,
+      "weight": 5
+    },
+    {
+      "prefabHash": 55930,
+      "weight": 5
+    },
+    {
+      "prefabHash": 58068,
+      "weight": 5
+    },
+    {
+      "prefabHash": 232,
+      "weight": 5
+    },
+    {
+      "prefabHash": 47118,
+      "weight": 5
+    },
+    {
+      "prefabHash": 29772,
+      "weight": 4
+    },
+    {
+      "prefabHash": 56460,
+      "weight": 4
+    },
+    {
+      "prefabHash": 25908,
+      "weight": 4
+    },
+    {
+      "prefabHash": 34570,
+      "weight": 4
+    },
+    {
+      "prefabHash": 40010,
+      "weight": 3
+    },
+    {
+      "prefabHash": 58838,
+      "weight": 3
+    },
+    {
+      "prefabHash": 54692,
+      "weight": 3
+    },
+    {
+      "prefabHash": 47730,
+      "weight": 3
+    },
+    {
+      "prefabHash": 53982,
+      "weight": 3
+    },
+    {
+      "prefabHash": 52126,
+      "weight": 3
+    },
+    {
+      "prefabHash": 45012,
+      "weight": 3
+    },
+    {
+      "prefabHash": 61666,
+      "weight": 3
+    },
+    {
+      "prefabHash": 61658,
+      "weight": 3
+    },
+    {
+      "prefabHash": 38966,
+      "weight": 3
+    },
+    {
+      "prefabHash": 58270,
+      "weight": 3
+    },
+    {
+      "prefabHash": 23514,
+      "weight": 2.25
+    },
+    {
+      "prefabHash": 61634,
+      "weight": 2.25
+    },
+    {
+      "prefabHash": 24406,
+      "weight": 2.25
+    },
+    {
+      "prefabHash": 61488,
+      "weight": 2.25
+    },
+    {
+      "prefabHash": 7918,
+      "weight": 2
+    },
+    {
+      "prefabHash": 25446,
+      "weight": 2
+    },
+    {
+      "prefabHash": 36248,
+      "weight": 2
+    },
+    {
+      "prefabHash": 18734,
+      "weight": 2
+    }
+  ],
+  "treasureLoot": [
+    {
+      "prefabHash": 32850,
+      "weight": 13.5
+    },
+    {
+      "prefabHash": 23012,
+      "weight": 9.9
+    },
+    {
+      "prefabHash": 31034,
+      "weight": 6.75
+    },
+    {
+      "prefabHash": 23528,
+      "weight": 4.05
+    },
+    {
+      "prefabHash": 30092,
+      "weight": 3.6
+    },
+    {
+      "prefabHash": 13158,
+      "weight": 2.7
+    },
+    {
+      "prefabHash": 16464,
+      "weight": 2.25
+    },
+    {
+      "prefabHash": 60868,
+      "weight": 1.125
+    },
+    {
+      "prefabHash": 24774,
+      "weight": 0.675
+    },
+    {
+      "prefabHash": 32198,
+      "weight": 0.45
+    },
+    {
+      "prefabHash": 47760,
+      "weight": 18.75
+    },
+    {
+      "prefabHash": 23206,
+      "weight": 6.25
+    },
+    {
+      "prefabHash": 17302,
+      "weight": 6
+    },
+    {
+      "prefabHash": 55274,
+      "weight": 5
+    },
+    {
+      "prefabHash": 35274,
+      "weight": 4
+    },
+    {
+      "prefabHash": 44172,
+      "weight": 3
+    },
+    {
+      "prefabHash": 55054,
+      "weight": 2
+    },
+    {
+      "prefabHash": 45608,
+      "weight": 3
+    },
+    {
+      "prefabHash": 7092,
+      "weight": 2.5
+    },
+    {
+      "prefabHash": 8002,
+      "weight": 2
+    },
+    {
+      "prefabHash": 61648,
+      "weight": 2,
+      "quantity": 5
+    },
+    {
+      "prefabHash": 11702,
+      "weight": 0.5
+    },
+    {
+      "prefabHash": 2484,
+      "weight": 3
+    },
+    {
+      "prefabHash": 61652,
+      "weight": 3
+    },
+    {
+      "prefabHash": 61650,
+      "weight": 3
+    },
+    {
+      "prefabHash": 9586,
+      "weight": 3
+    },
+    {
+      "prefabHash": 59336,
+      "weight": 3
+    },
+    {
+      "prefabHash": 50988,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 1274,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 24046,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 32160,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 38606,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 26748,
+      "weight": 1.6
+    },
+    {
+      "prefabHash": 41438,
+      "weight": 1
+    },
+    {
+      "prefabHash": 19316,
+      "weight": 1
+    },
+    {
+      "prefabHash": 42230,
+      "weight": 1
+    },
+    {
+      "prefabHash": 61098,
+      "weight": 1
+    },
+    {
+      "prefabHash": 20640,
+      "weight": 1
+    },
+    {
+      "prefabHash": 64172,
+      "weight": 1
+    },
+    {
+      "prefabHash": 64410,
+      "weight": 1
+    },
+    {
+      "prefabHash": 59588,
+      "weight": 1
+    },
+    {
+      "prefabHash": 44204,
+      "weight": 1
+    },
+    {
+      "prefabHash": 44066,
+      "weight": 1
+    },
+    {
+      "prefabHash": 51672,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 62140,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 21776,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 43186,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 15658,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 57966,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 52360,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 42764,
+      "weight": 0.8
+    },
+    {
+      "prefabHash": 29032,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 44380,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 41760,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 15476,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 35878,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 34412,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 32874,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 7852,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 7102,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 61020,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 32526,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 59342,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 41402,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 44360,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 7014,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 43552,
+      "weight": 0.6
+    },
+    {
+      "prefabHash": 18456,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 5144,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 53200,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 47662,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 24220,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 12388,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 12386,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 960,
+      "weight": 0.35
+    },
+    {
+      "prefabHash": 16142,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 17084,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 17291,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 17038,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 17282,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 17240,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 16204,
+      "weight": 0.65
+    },
+    {
+      "prefabHash": 16246,
+      "weight": 0.65
+    }
+  ],
+  "leatherColors": [
+    {
+      "material": "Dais Leather",
+      "weight": 60
+    },
+    {
+      "material": "Unknown Leather",
+      "weight": 25
+    },
+    {
+      "material": "Dais Red Leather",
+      "weight": 15
+    }
+  ],
+  "rotatingRareFind": {
+    "prefabHash": 0,
+    "chancePercent": 0.5,
+    "regions": [
+      "Lake",
+      "DeepLake",
+      "Forest",
+      "Cave"
+    ],
+    "startsUtc": null,
+    "endsUtc": null
+  },
+  "spots": [],
+  "regions": {
+    "Town": {
+      "odds": {
+        "fish": 98,
+        "junk": 1.75,
+        "treasure": 0.25
+      },
+      "fishWeights": null,
+      "localTreasure": [],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 10,
+      "trophyPercent": 6
+    },
+    "Forest": {
+      "odds": {
+        "fish": 75,
+        "junk": 10,
+        "treasure": 15
+      },
+      "fishWeights": {
+        "RiverPerch": 38,
+        "Copperfin": 32,
+        "MoonTrout": 12,
+        "Swiftfin": 18
+      },
+      "localTreasure": [
+        {
+          "prefabHash": 41402,
+          "weight": 3
+        },
+        {
+          "prefabHash": 59342,
+          "weight": 3
+        },
+        {
+          "prefabHash": 18456,
+          "weight": 3
+        },
+        {
+          "prefabHash": 5144,
+          "weight": 3
+        },
+        {
+          "prefabHash": 44172,
+          "weight": 3
+        },
+        {
+          "prefabHash": 55054,
+          "weight": 3
+        }
+      ],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 30,
+      "trophyPercent": 14
+    },
+    "LakeShallows": {
+      "odds": {
+        "fish": 96,
+        "junk": 3.5,
+        "treasure": 0.5
+      },
+      "fishWeights": {
+        "RiverPerch": 65,
+        "Copperfin": 29,
+        "MoonTrout": 5,
+        "Swiftfin": 1
+      },
+      "localTreasure": [],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 10,
+      "trophyPercent": 7
+    },
+    "Lake": {
+      "odds": {
+        "fish": 88,
+        "junk": 5,
+        "treasure": 7
+      },
+      "fishWeights": {
+        "RiverPerch": 39,
+        "Copperfin": 27,
+        "MoonTrout": 28,
+        "Swiftfin": 6
+      },
+      "localTreasure": [
+        {
+          "prefabHash": 45608,
+          "weight": 2
+        },
+        {
+          "prefabHash": 29032,
+          "weight": 2
+        },
+        {
+          "prefabHash": 34570,
+          "weight": 2
+        },
+        {
+          "prefabHash": 55274,
+          "weight": 2
+        }
+      ],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 33,
+      "trophyPercent": 17
+    },
+    "DeepLake": {
+      "odds": {
+        "fish": 85,
+        "junk": 5,
+        "treasure": 10
+      },
+      "fishWeights": {
+        "RiverPerch": 25,
+        "Copperfin": 25,
+        "MoonTrout": 40,
+        "Swiftfin": 10
+      },
+      "localTreasure": [
+        {
+          "prefabHash": 8002,
+          "weight": 2
+        },
+        {
+          "prefabHash": 9586,
+          "weight": 2
+        },
+        {
+          "prefabHash": 61650,
+          "weight": 2
+        },
+        {
+          "prefabHash": 45608,
+          "weight": 2
+        }
+      ],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 33,
+      "trophyPercent": 25
+    },
+    "Cave": {
+      "odds": {
+        "fish": 80,
+        "junk": 8,
+        "treasure": 12
+      },
+      "fishWeights": {
+        "RiverPerch": 20,
+        "Copperfin": 35,
+        "MoonTrout": 15,
+        "Swiftfin": 10,
+        "Cavefin": 35
+      },
+      "localTreasure": [
+        {
+          "prefabHash": 7092,
+          "weight": 3
+        },
+        {
+          "prefabHash": 8002,
+          "weight": 3
+        },
+        {
+          "prefabHash": 59336,
+          "weight": 3
+        },
+        {
+          "prefabHash": 2484,
+          "weight": 3
+        },
+        {
+          "prefabHash": 61652,
+          "weight": 3
+        },
+        {
+          "prefabHash": 9586,
+          "weight": 3
+        },
+        {
+          "prefabHash": 11702,
+          "weight": 0.4
+        }
+      ],
+      "localTreasurePercent": 35,
+      "salvagePouchPercent": 33,
+      "trophyPercent": 19
+    }
+  },
+  "nightFishing": true,
+  "useSalvagePouches": true,
+  "useHeldBait": true
+}
