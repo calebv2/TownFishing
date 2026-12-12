@@ -20,7 +20,14 @@ Finish any in-progress Trail or Deepwater crafts before upgrading. Existing rods
 
 ## On the water
 
-![Fishing rod and reel](docs/rod.png)
+![Universal fishing rod with the line threaded through the guides](docs/rod.png)
+
+<details>
+<summary>Reel and grip close-up</summary>
+
+![Brass reel, teal bindings and cross-stitched leather grip](docs/reel.png)
+
+</details>
 
 
 - Spawn `ATT_FishingRod` or learn `ATT_FishingRecipe_Rod` at the workbench. One rod covers every water type. Craft it with two sticks, one rope clump and one small metal buckle.
