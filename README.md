@@ -37,6 +37,51 @@ Finish any in-progress Trail or Deepwater crafts before upgrading. Existing rods
 
 See the [player and server guide](docs/Guide.txt) for recipes, controls, water regions, fishing journals and server commands. The [loot tables](docs/Loot-Tables.txt) list item IDs and weights.
 
+## Where to fish
+
+**For food, fish the town river. For treasure or Swiftfin, head to the forest.** The same rod works everywhere. The bobber's first contact with water determines your catch table, even when you cast from a bridge.
+
+| Map | Where to cast | Default profile |
+| --- | --- | --- |
+| Stock town | Town river in the overworld | Town |
+| Stock forest | Generated forest rivers | Forest |
+| Forest Rewrite | Generated rivers, Forest Rewrite lake and Redwoods Hollow fishing pond | Forest |
+| Other custom maps | Water marked by the server owner in `fishing.json` | The spot's `lootRegion` |
+
+Stock rivers work without Forest Rewrite. **The Forest Rewrite lake and pond use Forest odds**, including 15% treasure. Shallows, Lake, Deep lake and Cave are optional server-defined zones. A lake's size or depth alone does not select one of those profiles.
+
+### What you can hook
+
+These are **0.5.1 defaults per successful hook**. Missed bites and fish that escape affect what you bring home. The trophy column applies only when you hook a fish.
+
+| Water profile | Fish | Junk | Treasure | Trophy if fish |
+| --- | ---: | ---: | ---: | ---: |
+| Town | 98% | 1.75% | 0.25% | 6% |
+| Forest | 75% | 10% | 15% | 14% |
+| Shallows | 96% | 3.5% | 0.5% | 7% |
+| Lake | 88% | 5% | 7% | 17% |
+| Deep lake | 85% | 5% | 10% | 25% |
+| Cave | 80% | 8% | 12% | 19% |
+
+### Fish by location
+
+Daytime with the universal rod and no bait. Each percentage includes the chance of hooking a fish in that water. The rest of each row is junk or treasure. Rounding can affect totals.
+
+| Water | River Perch | Copperfin | Moon Trout | Swiftfin | Cavefin |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Town | 46.33% | 31.51% | 15.12% | 5.04% | 0% |
+| Forest | 25.72% | 21.66% | 11.05% | 16.57% | 0% |
+| Shallows | 61.08% | 27.25% | 6.39% | 1.28% | 0% |
+| Lake | 30.58% | 21.17% | 29.86% | 6.40% | 0% |
+| Deep lake | 18.01% | 18.01% | 39.19% | 9.80% | 0% |
+| Cave | 11.71% | 20.50% | 11.95% | 7.96% | 27.88% |
+
+- **Moon Trout** get a night bonus. In a designated Deep lake zone their chance rises from 39.19% to 53.64%.
+- **Cavefin** appear only in designated Cave zones by default. A stock map without configured spots still offers the other four species.
+- **Forest treasure** favors Gotera materials, walnut and redwood seeds, and select Hebios parts. All regions can yield ingots, leather rolls, coins and salvage.
+
+[Full fishing guide, night and bait odds](docs/Fishing.md) · [All 126 loot items by water and percentage](docs/Catch-Rates.md)
+
 ## Fish and food
 
 Raw and cooked fish each yield eight pieces when sliced. Cooked fish provide more food and stronger bonuses.

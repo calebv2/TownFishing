@@ -91,12 +91,14 @@ Dropping or docking the rod cancels fishing.
 Set up the water
 The stock town river, the generated forest rivers and, with Forest Rewrite,
 the forest lake and the Redwoods Hollow fishing pond are detected
-automatically. For other ponds, lakes or custom island water, add a spot
+automatically. Both Forest Rewrite sites use Forest odds.
+For other ponds, lakes or custom island water, add a spot
 in the server's UserData/TownFishing/fishing.json.
 The mod creates that file on first launch. Each spot has a centre (x, y, z)
 in world coordinates and a horizontal radius in metres. Use the actual
 water surface for y and keep the circle inside the water. See the included
-fishing.example.json for the format; its coordinates are placeholders.
+fishing.example.json for the format; its spots array starts empty.
+See Fishing.md for a spot example and Catch-Rates.md for item percentages.
 
 Global fishWeights set the relative chances of RiverPerch, Copperfin,
 MoonTrout and Swiftfin after a fish catch is rolled. The default weights
