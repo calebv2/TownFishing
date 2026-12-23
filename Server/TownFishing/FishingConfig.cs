@@ -205,6 +205,7 @@ namespace TownFishing
 		internal static void EnableLoot()
 		{
 			Current.ResolveLoot(strict: false);
+			FishingLava.EnableLoot();
 			lootReady = true;
 		}
 
@@ -215,6 +216,7 @@ namespace TownFishing
 				return;
 			}
 			nextCheck = Time.unscaledTime + 3f;
+			FishingLava.CheckForChanges();
 			try
 			{
 				FileInfo fileInfo = new FileInfo(path);
@@ -314,7 +316,7 @@ namespace TownFishing
             foreach (var entry in regions)
             {
                 var profile = entry.Value;
-                if (!Enum.IsDefined(typeof(FishingLootRegion), entry.Key) || profile == null || profile.odds == null ||
+                if (!Enum.IsDefined(typeof(FishingLootRegion), entry.Key) || entry.Key == FishingLootRegion.Lava || profile == null || profile.odds == null ||
                     !Percent(profile.localTreasurePercent) || !Percent(profile.salvagePouchPercent) || !Percent(profile.trophyPercent))
                     throw new InvalidDataException("Invalid fishing profile for " + entry.Key);
                 profile.odds.Validate();
@@ -340,7 +342,7 @@ namespace TownFishing
 
         private static FishingLootRegion ReadRegion(string value)
         {
-            if (!Enum.TryParse(value, true, out FishingLootRegion parsed) ||
+            if (!Enum.TryParse(value, true, out FishingLootRegion parsed) || parsed == FishingLootRegion.Lava ||
                 !Enum.GetNames(typeof(FishingLootRegion)).Contains(value, StringComparer.OrdinalIgnoreCase))
                 throw new InvalidDataException("Unknown fishing region " + value + ". Use Town, Forest, LakeShallows, Lake, DeepLake or Cave.");
             return parsed;
@@ -354,7 +356,8 @@ namespace TownFishing
         private FishingRegionProfile Profile(FishingLootRegion region) =>
             regions.TryGetValue(region, out var profile) ? profile : FishingLootCatalog.Profile(region);
 
-        internal double TrophyChance(FishingLootRegion region) => Profile(region).trophyPercent / 100.0;
+        internal double TrophyChance(FishingLootRegion region) =>
+            (region == FishingLootRegion.Lava ? FishingLava.Settings.trophyPercent : Profile(region).trophyPercent) / 100.0;
 
 		private void ResolveLoot(bool strict)
 		{
@@ -365,6 +368,7 @@ namespace TownFishing
             salvagePouches = ResolveItems(FishingLootCatalog.Pouches(), "salvage pouches", strict);
             foreach (FishingLootRegion region in Enum.GetValues(typeof(FishingLootRegion)))
             {
+                if (region == FishingLootRegion.Lava) continue;
                 var profile = Profile(region);
                 localPools[region] = ResolveItems(profile.localTreasure, region + " local treasure", strict);
                 if (strict && (region != FishingLootRegion.Town && region != FishingLootRegion.Forest) &&
@@ -451,7 +455,13 @@ namespace TownFishing
 			return list.ToArray();
 		}
 
-		private static NetworkPrefab GetLootPrefab(uint hash)
+		internal static bool Stackable(NetworkPrefab prefab)
+		{
+			Item item = prefab.GetComponent<Pickup>().Item;
+			return (object)item != null && item.IsStackable;
+		}
+
+		internal static NetworkPrefab GetLootPrefab(uint hash)
 		{
 			NetworkPrefab prefab = PrefabManager.GetPrefab(hash);
 			if (!(prefab != null) || !prefab.CanBeSpawnedThroughCommand || !(prefab.GetComponent<Pickup>() != null))
@@ -510,7 +520,7 @@ namespace TownFishing
 			return list.ToArray();
 		}
 
-		private static void ValidateWeights(Dictionary<string, double> weights)
+		internal static void ValidateWeights(Dictionary<string, double> weights)
 		{
 			if (weights == null || weights.Count == 0 || weights.Count > Species.Length)
 			{
@@ -538,6 +548,7 @@ namespace TownFishing
 
         internal FishingLootReward ChooseReward(FishingLootRegion region, FishingSpot spot, bool night, double baitPower, DateTimeOffset now)
         {
+            if (region == FishingLootRegion.Lava) return FishingLava.Choose(this, baitPower);
             var profile = Profile(region);
             var odds = region == FishingLootRegion.Town ? townLoot : region == FishingLootRegion.Forest ? forestLoot : profile.odds;
             var category = odds.Choose(Roll());
@@ -572,7 +583,7 @@ namespace TownFishing
             return MakeReward(last.Prefab, category, last.Quantity);
         }
 
-		private FishingLootReward MakeReward(NetworkPrefab prefab, FishingLootCategory category, int quantity)
+		internal FishingLootReward MakeReward(NetworkPrefab prefab, FishingLootCategory category, int quantity)
 		{
 			if ((prefab.Hash == 47760 || prefab.Hash == 23206) && colors.Length != 0 && prefab.GetComponent<PhysicalMaterialPart>() != null)
 			{
@@ -590,7 +601,7 @@ namespace TownFishing
 			return new FishingLootReward(prefab, category, quantity);
 		}
 
-		private static int ChooseSpecies(Dictionary<string, double> dictionary, Dictionary<string, double> global, bool night, double baitPower)
+		internal static int ChooseSpecies(Dictionary<string, double> dictionary, Dictionary<string, double> global, bool night, double baitPower)
 		{
             double moonMultiplier = night ? 2 : 1;
             // A zero in the global fishWeights removes that fish everywhere, including regions and spots with their own weights.

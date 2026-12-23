@@ -299,7 +299,7 @@ namespace TownFishing
                         species = -1;
                         if (reward.Category == FishingLootCategory.Fish)
                             for (int i = 0; i < FishingConfig.Species.Length; i++)
-                                if (FishingRegistry.GetFish(i) == reward.Prefab) species = i;
+                                if (FishingRegistry.GetFish(i) == reward.Prefab || FishingRegistry.GetFish(i, cooked: true) == reward.Prefab) species = i;
                         double sizeRoll = FishingConfig.Roll();
                         fishScale = species < 0 ? 1f : sizeRoll < castConfig.TrophyChance(lootRegion) ? 1.3f
                             : sizeRoll < .4 ? .82f : 1f;
@@ -340,8 +340,8 @@ namespace TownFishing
 			try
 			{
 				castConfig = FishingConfig.Current;
-				water = new FishingWater(castConfig, tip);
-				session = new FishingSession(castConfig.rules);
+				water = new FishingWater(castConfig, tip, lava: FishingLava.Settings.enabled);
+				session = new FishingSession(water.HasLava ? FishingLava.Settings.Rules(castConfig.rules) : castConfig.rules);
 				nextId++;
 				if (nextId == 0)
 				{
@@ -589,7 +589,9 @@ namespace TownFishing
 					ResetSession(send: true);
 					return;
 				}
-				landedAtWaterExit = session.LandAtWaterExit() || session.Phase == FishingPhase.Landed;
+				// A fish held at the bank counts as landed there even when the minimum fight ends a moment later.
+				session.LandAtWaterExit();
+				landedAtWaterExit = true;
 			}
 			else
 			{

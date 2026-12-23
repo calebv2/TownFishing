@@ -118,8 +118,9 @@ namespace TownFishing
 
 		private readonly List<TownTriangle> townRiver = new List<TownTriangle>();
 
-		internal FishingWater(FishingConfig config, Vector3 origin, float minimumSearchDistance = 0f)
+		internal FishingWater(FishingConfig config, Vector3 origin, float minimumSearchDistance = 0f, bool lava = false)
 		{
+			HasLava = lava && FishingLavaSea.Contains(origin);
 			spots = config.spots;
 			float reach = Mathf.Max((float)config.rules.MaximumCastDistance, minimumSearchDistance);
 			if (SceneManager.GetSceneByName("Overworld Chunked").isLoaded)
@@ -306,6 +307,13 @@ namespace TownFishing
 				y = pondHeight;
 				zone = null;
 				region = FishingLootRegion.Forest;
+			}
+			if (TryLavaContact(from, to, out var lavaEntry) && lavaEntry < num - .00001f)
+			{
+				num = lavaEntry;
+				y = FishingLavaSea.Surface;
+				zone = null;
+				region = FishingLootRegion.Lava;
 			}
 			if (num > 1f)
 			{

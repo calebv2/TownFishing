@@ -1,4 +1,4 @@
-# Where to fish in Town Fishing 0.5.1
+# Where to fish in Town Fishing 0.6.0
 
 [Back to the README](../README.md) | [All item percentages](Catch-Rates.md) | [Controls and crafting](Guide.txt)
 

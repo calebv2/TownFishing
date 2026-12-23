@@ -2,7 +2,7 @@
 
 [Locations and fish odds](Fishing.md) | [Raw weights and quantities](Loot-Tables.txt) | [Back to the README](../README.md)
 
-**Each percentage is the chance of hooking that item**, including all routes to it. The numbers use the 0.5.1 universal rod, no bait, default salvage pouches and no rotating find. Day and night have the same non-fish odds. Server settings can change them.
+**Each percentage is the chance of hooking that item**, including all routes to it. The numbers use the 0.6.0 universal rod, no bait, default salvage pouches and no rotating find. Day and night have the same non-fish odds. Server settings can change them.
 
 Use **Forest** for stock forest rivers, Forest Rewrite rivers, the Forest Rewrite lake and Redwoods Hollow pond. Shallows, Lake, Deep lake and Cave require designated spots. A stack counts as one catch. For example, the GoldCoin row includes both five loose coins and the eight-coin pouch.
 

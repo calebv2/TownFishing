@@ -21,6 +21,7 @@ namespace TownFishing
 					return;
 				}
 				FishingConfig.Initialize();
+				FishingLava.Initialize();
                 FishingJournal.Load();
 				FishingWorldCleanup.Install();
 				registry = new FishingRegistry(this);

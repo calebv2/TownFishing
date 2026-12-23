@@ -7,6 +7,8 @@ namespace TownFishing
         LakeShallows,
         Lake,
         DeepLake,
-        Cave
+        Cave,
+        // The nether's lava. Set by the cast, never by a spot; its settings are in lava-fishing.json.
+        Lava
     }
 }

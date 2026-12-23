@@ -2,7 +2,7 @@
 
 A multiplayer fishing mod for A Township Tale on PC VR. Cast with a wrist flick, watch the float dip, lift the rod to hook a fish and turn the crank to land it.
 
-## Install 0.5.1
+## Install 0.6.0
 
 Use MelonLoader 0.7.3 and SyncLib 1.1.1 on the server and on each PC client. Choose one [release download](https://github.com/calebv2/TownFishing/releases/latest).
 
@@ -12,7 +12,9 @@ Use MelonLoader 0.7.3 and SyncLib 1.1.1 on the server and on each PC client. Cho
 | Server | Copy the contents of Mods into your server Mods folder. |
 | Combined | Use Client/Mods on each PC and Server/Mods on the server. |
 
-Close the game or stop the server before replacing its DLL. Install only one copy of the appropriate DLL per side. Restart and look for Town Fishing 0.5.1 in the MelonLoader log.
+Playing on Quest? Use the separate [Quest download](https://github.com/calebv2/TownFishing/releases/tag/v0.6.0-quest).
+
+Close the game or stop the server before replacing its DLL. Install only one copy of the appropriate DLL per side. Restart and look for Town Fishing 0.6.0 in the MelonLoader log.
 
 Keep your existing UserData/TownFishing folder when upgrading. The server creates fishing.json on first launch. The [example configuration](fishing.example.json) is for reference. Set custom fishing spots to match your map.
 
@@ -52,7 +54,7 @@ Stock rivers work without Forest Rewrite. **The Forest Rewrite lake and pond use
 
 ### What you can hook
 
-These are **0.5.1 defaults per successful hook**. Missed bites and fish that escape affect what you bring home. The trophy column applies only when you hook a fish.
+These are **0.6.0 defaults per successful hook**. Missed bites and fish that escape affect what you bring home. The trophy column applies only when you hook a fish.
 
 | Water profile | Fish | Junk | Treasure | Trophy if fish |
 | --- | ---: | ---: | ---: | ---: |
@@ -77,6 +79,7 @@ Daytime with the universal rod and no bait. Each percentage includes the chance 
 | Cave | 11.71% | 20.50% | 11.95% | 7.96% | 27.88% |
 
 - **Moon Trout** get a night bonus. In a designated Deep lake zone their chance rises from 39.19% to 53.64%.
+- **Lava** in the nether of the Cinderdeep mod can be fished with the same rod. It has its own odds and settings file; see the [guide](docs/Guide.txt).
 - **Cavefin** appear only in designated Cave zones by default. A stock map without configured spots still offers the other four species.
 - **Forest treasure** favors Gotera materials, walnut and redwood seeds, and select Hebios parts. All regions can yield ingots, leather rolls, coins and salvage.
 

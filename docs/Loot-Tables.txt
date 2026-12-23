@@ -178,3 +178,26 @@ Cave local treasure
 61652  Iron Ore  weight 3
 9586  Silver Ore  weight 3
 11702  Mythril Ore  weight 0.4
+
+Nether lava junk (Cinderdeep only, lava-fishing.json)
+19658  Coal  weight 40  x3
+39484  Flint  weight 25  x3
+61652  Iron Ore  weight 25  x2
+62594  Hard Metal Small Bits  weight 10
+
+Nether lava treasure (Cinderdeep only, lava-fishing.json)
+31034  Red Iron Ingot  weight 15
+30092  Gold Ingot  weight 14
+61650  Gold Ore  weight 9  x3
+23528  Silver Ingot  weight 8
+13158  White Gold Ingot  weight 8
+16464  Orchi Ingot  weight 8
+11702  Mythril Ore  weight 8  x2
+8002  Crystal Gem Blue  weight 7
+24774  Mythril Ingot  weight 6
+60868  Carsi Ingot  weight 5
+20997  Ember Steel Ore  weight 5  x3
+32198  Evinon Steel Ingot  weight 3
+61648  Gold Coin  weight 2  x10
+21003  Death Steel Ore  weight 1.5  x2
+20487  Ember Steel Ingot  weight 0.5

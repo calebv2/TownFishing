@@ -39,6 +39,8 @@ namespace TownFishing
 
 		private static readonly NetworkPrefab[] Fish = new NetworkPrefab[FishNames.Length];
 
+		private static readonly NetworkPrefab[] CookedFish = new NetworkPrefab[FishNames.Length];
+
 		private readonly MelonMod owner;
 
 		private bool subscribed;
@@ -52,13 +54,13 @@ namespace TownFishing
 			this.owner = owner;
 		}
 
-		internal static NetworkPrefab GetFish(int index)
+		internal static NetworkPrefab GetFish(int index, bool cooked = false)
 		{
 			if ((uint)index >= (uint)Fish.Length)
 			{
 				return null;
 			}
-			return Fish[index];
+			return cooked ? CookedFish[index] : Fish[index];
 		}
 
 		internal void Subscribe()
@@ -127,7 +129,7 @@ namespace TownFishing
 					FishingNative.ConfigureFishCutting(gameObject4, impactDetector);
 					gameObject4.AddComponent<FishingFishRelease>();
 					FishingNative.ConfigureFishEdible(gameObject4, FishingConfig.Species[num], cooked: true);
-					NetworkPrefab networkPrefab3 = (array[num] = RegisterFishStage(gameObject4, bounds, num, flag, FishingNative.FoodStackSize));
+					NetworkPrefab networkPrefab3 = (CookedFish[num] = array[num] = RegisterFishStage(gameObject4, bounds, num, flag, FishingNative.FoodStackSize));
 					string name2 = FishNames[num] + "_Burnt";
 					GameObject gameObject5 = FishingNative.ClonePickup(networkPrefab, gameObject.transform, name2);
 					gameObject5.AddComponent<BoxCollider>().size = size;

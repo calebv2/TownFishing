@@ -4,6 +4,6 @@ using System.Runtime.CompilerServices;
 using MelonLoader;
 using TownFishing;
 
-[assembly: MelonInfo(typeof(Core), "Town Fishing", "0.5.1", "ATT", null)]
+[assembly: MelonInfo(typeof(Core), "Town Fishing", "0.6.0", "ATT", null)]
 [assembly: MelonGame("Alta", "A Township Tale")]
-[assembly: AssemblyVersion("0.5.1.0")]
+[assembly: AssemblyVersion("0.6.0.0")]

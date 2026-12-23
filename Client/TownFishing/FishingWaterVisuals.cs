@@ -48,12 +48,15 @@ namespace TownFishing
         {
             bool onWater = snapshot.Phase == FishingPhase.Waiting || snapshot.Phase == FishingPhase.Bite || snapshot.Phase == FishingPhase.Hooked;
             ripple.enabled = onWater;
+            bool lava = onWater && FishingLavaSea.Floating(point);
+            var spray = lava ? new Color(1f, .80f, .38f) : new Color(.52f, .68f, .68f);
             float splashAge = Mathf.Repeat(phaseAge, .8f);
             bool sprayActive = snapshot.Phase == FishingPhase.Hooked && snapshot.RunStrength > .45f && splashAge < .32f;
             for (int i = 0; i < splashes.Length; i++)
             {
                 splashes[i].enabled = sprayActive;
                 if (!sprayActive) continue;
+                splashes[i].startColor = splashes[i].endColor = spray;
                 float angle = (i * 2.1f) + phaseAge;
                 var outward = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
                 for (int j = 0; j < splashArc.Length; j++)
@@ -69,7 +72,7 @@ namespace TownFishing
                 float progress = Mathf.Repeat(phaseAge * (snapshot.Phase == FishingPhase.Hooked ? 2.2f : .9f), 1f);
                 float radius = Mathf.Lerp(.04f, snapshot.Phase == FishingPhase.Hooked ? .36f : .18f, progress);
                 float fade = 1f - progress;
-                var tint = new Color(.52f, .70f, .70f) * (.28f + fade * .4f);
+                var tint = (lava ? new Color(1f, .86f, .50f) : new Color(.52f, .70f, .70f)) * (.28f + fade * .4f);
                 tint.a = 1;
                 ripple.startColor = ripple.endColor = tint;
                 for (int i = 0; i < ring.Length; i++)

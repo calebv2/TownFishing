@@ -107,6 +107,31 @@ Each spot can provide its own fishWeights. Add a Swiftfin entry to custom
 weights to catch it there. A zero in the global fishWeights removes that fish
 everywhere, even in regions and spots that list their own weights.
 
+Lava fishing in the nether
+With the Cinderdeep mod on the server, the same rod fishes the lava sea down
+there. Stand on a shore, causeway, stepping column or bridge and cast out over
+the lava. The float rides on the surface, and the rod, line and catch do not
+burn. You do, so keep your feet on the rock. Lava bites sooner, gives you
+longer to lift the rod and brings up far more treasure than any water. Fish
+come out of it already cooked. A dropped catch is not lost either: it sinks to
+the lava floor and lies there like any other item.
+
+Lava on the surface and in the mines cannot be fished, and no water changes.
+Without Cinderdeep this whole part stays off.
+
+The server writes UserData/TownFishing/lava-fishing.json on first launch and
+picks up changes within a few seconds, without a restart:
+  enabled                             false turns lava fishing off
+  minimumBiteDelay, maximumBiteDelay  seconds until a bite (3 to 8)
+  biteWindow                          seconds to lift the rod (4)
+  breakGraceSeconds                   seconds an overloaded line holds (1.2)
+  fish, junk, treasure                what a hook brings up (50 / 5 / 45)
+  fishComeOutCooked, trophyPercent, fishWeights   the fish
+  junkLoot, treasureLoot              items with prefabHash, weight, quantity
+An item's name in this file is only a label; prefabHash picks the item. An item
+from a mod the server does not run is skipped, and the log names it. A mistake
+in the file is reported in the log and the last good settings stay in use.
+
 Water and expanded loot
 The default category chances (fish / junk / treasure) are:
   Town river       98 / 1.75 / 0.25
