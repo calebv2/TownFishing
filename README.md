@@ -98,6 +98,10 @@ The previews follow the table from top to bottom. Sashimi appears on the left of
 
 <img src="docs/fish.png" width="39%" alt="Whole fish"> <img src="docs/slices.png" width="50%" alt="Raw and cooked slices">
 
+## Asset ownership
+
+The custom models, textures and other original art in this mod were made by calebv2 and are the property of calebv2, who also uses them in their own game. All rights reserved. You may install and play the mod, but you may not extract, reuse, republish or sell the assets without written permission. See [ASSETS.md](ASSETS.md).
+
 ## Build from source
 
 Use Windows PowerShell and the Unity 2020.3.23f1 editor toolchain. Copy the matching ATT managed assemblies, including the Unity, SteamVR, framework and game dependencies, into a local References directory alongside Build.ps1. Include MelonLoader.dll and SyncLib.dll from your installation. Keep one copy of each assembly. The client embeds the supplied TownFishing.Visuals asset bundle.
